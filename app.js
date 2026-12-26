@@ -207,7 +207,63 @@ const QUESTIONS = [
   { code: 'Câu 23', text: 'Hiện tại bạn có muốn gặp gỡ hoặc trò chuyện với bạn bè, người thân không?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
     { key: 'A', text: 'Rất sẵn lòng, cảm thấy vui khi được kết nối', score: 0.25, tag: 'positive' },
     { key: 'B', text: 'Bình thường, ai rủ thì đi không thì ở nhà', score: 0.5, tag: 'neutral' },
-    { key: 'C', text: 'Hơi ngại giao tiếp,
+    { key: 'C', text: 'Hơi ngại giao tiếp, chỉ muốn ở một mình cho đỡ mệt', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Cố ý né tránh tin nhắn và cuộc gọi từ mọi người', score: 1, tag: 'tired' }
+  ]},
+  { code: 'Câu 24', text: 'Sau một ngày cuối tuần nghỉ ngơi, bạn cảm thấy tinh thần mình thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Nạp đầy năng lượng, sẵn sàng cho tuần mới', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Đỡ mệt hơn nhưng vẫn còn chút lười biếng', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Nghỉ xong vẫn thấy chưa thực sự hồi phục', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Vẫn mệt mỏi y như trước khi nghỉ, thậm chí chán hơn', score: 1, tag: 'tired' }
+  ]},
+  { code: 'Câu 25', text: 'Mức độ rõ ràng của bạn khi quyết định các bước tiếp theo cho công việc/học tập hiện tại?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Rất rõ ràng, biết chính xác mình cần làm gì trước', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Khá rõ nhưng vẫn cần rà soát lại vài chi tiết nhỏ', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Đang lưỡng lự giữa nhiều hướng, chưa dám chọn', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Rất mơ hồ, hoàn toàn không biết bắt đầu từ đâu', score: 1, tag: 'confused' }
+  ]},
+  { code: 'Câu 26', text: 'Khi phải đưa ra một lựa chọn quan trọng, bạn thường mất bao lâu?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Phân tích nhanh các ưu/nhược điểm rồi quyết định dứt khoát', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Cân nhắc vừa phải, tham khảo thêm một vài ý kiến', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Suy đi nghĩ lại rất nhiều lần và sợ chọn sai', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Đóng băng, né tránh việc quyết định cho đến khi quá muộn', score: 1, tag: 'confused' }
+  ]},
+  { code: 'Câu 27', text: 'Khi gặp một vấn đề khó vượt quá khả năng tự xử lý, bạn sẽ làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Chủ động hỏi bạn bè, thầy cô hoặc tìm tài liệu hướng dẫn', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Tự mày mò thêm một lúc rồi mới cân nhắc hỏi', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Ngại làm phiền người khác nên cứ tự loay hoay mãi', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Bỏ mặc luôn vấn đề dù biết sẽ ảnh hưởng đến kết quả', score: 1, tag: 'tired' }
+  ]},
+  { code: 'Câu 28', text: 'Khi có quá nhiều hướng dẫn hoặc lời khuyên khác nhau, bạn cảm thấy ra sao?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Tự chọn lọc được ý nào phù hợp nhất với hoàn cảnh của mình', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Hơi mất thời gian sắp xếp lại nhưng vẫn hiểu', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Bị rối, không biết nên tin và làm theo cách nào', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Càng đọc càng hoang mang và mất phương hướng hoàn toàn', score: 1, tag: 'confused' }
+  ]},
+  { code: 'Câu 29', text: 'Hiện tại bạn có thấy mình đang thiếu thông tin hoặc thiếu một người đồng hành đáng tin cậy không?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Không, tôi có đủ thông tin và sự hỗ trợ cần thiết', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Đôi lúc cũng cần thêm vài góc nhìn để chắc chắn hơn', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Khá cần có người hướng dẫn hoặc giải đáp cụ thể hơn', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Rất cần được hỗ trợ ngay vì đang cảm thấy đơn độc, bế tắc', score: 1, tag: 'confused' }
+  ]},
+  { code: 'Câu 30', text: 'Ngay lúc này, điều bạn mong muốn hệ thống hỗ trợ nhất là gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Gợi ý thêm thử thách mới để phát huy phong độ hiện tại', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Giữ nhịp ổn định, tóm tắt lại các bước rõ ràng', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Hướng dẫn chi tiết từng bước để tháo gỡ điểm đang vướng', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Nhắc nhở cách giảm tải, nghỉ ngơi và hồi phục năng lượng', score: 1, tag: 'tired' }
+  ]}
+];
+// Hàm đảo ngẫu nhiên thứ tự câu hỏi
+function shuffleQuestions() {
+  for (let i = QUESTIONS.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [QUESTIONS[i], QUESTIONS[j]] = [QUESTIONS[j], QUESTIONS[i]];
+  }
+  // Đánh lại số thứ tự Câu 1 -> Câu 30 cho đẹp
+  QUESTIONS.forEach((q, idx) => {
+    q.code = `Câu ${idx + 1}`;
+  });
+}
     // 5 sample presets mirroring Table 3.5 (M1 - M5)
     const SAMPLES = [
   { id: 'M1', label: 'Mẫu M1 (Tích cực)', expected: 'positive', answers: Array(30).fill(0.25) },
@@ -653,6 +709,9 @@ const QUESTIONS = [
       setTimeout(() => btn.textContent = 'Sao chép tóm tắt kết quả', 1800);
     }
 
+          shuffleQuestions();
+initStaticContent();
+bindEvents();
     // Boot
     initStaticContent();
     bindEvents();
