@@ -71,189 +71,143 @@ const EMOTION_CLASSES = [
 
     // 10 Questions grounded in Table 2.2 (Q1-Q7) + Figure 2.8 (C6, C7) + 1 wrap-up question
     // Each option has score in {0.25, 0.5, 0.75, 1} arranged in varied A/B/C/D order like user example
-    const QUESTIONS = [
-  { code: 'Câu 1', text: 'Khi bị ai đó chỉ trích trước nhiều người, bạn thường phản ứng thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Phản bác ngay để bảo vệ mình', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Cố giữ bình tĩnh, lắng nghe rồi phản hồi khi phù hợp', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Bỏ đi ngay mà không nói gì', score: 0.5, tag: 'neutral' },
-    { key: 'D', text: 'Công kích lại người chỉ trích', score: 1, tag: 'stressed' }
+const QUESTIONS = [
+  { code: 'Câu 1', text: 'Khi bắt đầu một ngày học tập hoặc làm việc mới, tâm trạng đầu tiên của bạn thường là gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Phấn khởi, sẵn sàng giải quyết các mục tiêu trong ngày', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Bình thường, làm theo thói quen hằng ngày', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Hơi ngại ngần, chưa muốn bắt tay vào ngay', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Rất nản, chỉ muốn tắt báo thức và ngủ tiếp', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 2', text: 'Khi đang rất tức giận, điều nào nên làm trước khi đưa ra một quyết định quan trọng?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Quyết định ngay để giải tỏa cảm xúc', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Tạm dừng để cảm xúc ổn định hơn rồi mới quyết định', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Để người khác quyết định thay', score: 0.5, tag: 'confused' },
-    { key: 'D', text: 'Chọn phương án khiến mình hả giận nhất', score: 1, tag: 'stressed' }
+  { code: 'Câu 2', text: 'Khi nhận được lời khen cho một việc bạn đã cố gắng làm, bạn cảm thấy thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Hoài nghi bản thân, nghĩ mình chỉ may mắn thôi', score: 0.75, tag: 'confused' },
+    { key: 'B', text: 'Vui vẻ, tự hào và có thêm động lực cố gắng hơn', score: 0.25, tag: 'positive' },
+    { key: 'C', text: 'Thấy cũng bình thường, không có nhiều cảm xúc', score: 0.5, tag: 'neutral' },
+    { key: 'D', text: 'Áp lực vì sợ lần sau không làm tốt được như vậy', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 3', text: 'Bạn đang căng thẳng vì công việc và một người vô tình làm phiền. Cách phản ứng phù hợp nhất là gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Cáu gắt với họ', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Nhận ra mình đang căng thẳng và tránh trút cảm xúc lên họ', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Không nói chuyện với bất kỳ ai', score: 0.5, tag: 'tired' },
-    { key: 'D', text: 'Cho rằng họ cố tình làm phiền mình', score: 1, tag: 'stressed' }
+  { code: 'Câu 3', text: 'Khi đứng trước một nhiệm vụ mới hơi khó nhưng thú vị, bạn sẽ phản ứng ra sao?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Lo lắng vì sợ mắc lỗi ngay từ đầu', score: 0.75, tag: 'stressed' },
+    { key: 'B', text: 'Muốn chờ người khác làm mẫu trước rồi mới thử', score: 0.5, tag: 'confused' },
+    { key: 'C', text: 'Hào hứng bắt tay vào tìm hiểu và thử sức', score: 0.25, tag: 'positive' },
+    { key: 'D', text: 'Chán nản và muốn né tránh ngay lập tức', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 4', text: 'Khi một cuộc tranh luận bắt đầu trở nên căng thẳng, bạn nhận thấy mình nói ngày càng to. Bạn nên làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tiếp tục nói to hơn để chiếm ưu thế', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Tạm dừng, hạ giọng và tập trung lại vào vấn đề', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Bỏ đi và không bao giờ nói lại chuyện đó', score: 0.5, tag: 'neutral' },
-    { key: 'D', text: 'Nhắc lại tất cả lỗi cũ của đối phương', score: 1, tag: 'stressed' }
+  { code: 'Câu 4', text: 'Mức độ hài lòng của bạn với nhịp độ học tập/công việc trong tuần qua như thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Rất ổn, vừa sức và hiệu quả', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Hơi dồn dập vào vài ngày nhưng vẫn xử lý được', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Khá quá tải, thường xuyên phải thức khuya chạy kịp tiến độ', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Bế tắc hoàn toàn, không theo kịp kế hoạch đề ra', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 5', text: 'Khi kế hoạch quan trọng bị thay đổi vào phút cuối, bạn thường nên làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Mất bình tĩnh và bỏ cuộc', score: 1, tag: 'tired' },
-    { key: 'B', text: 'Chấp nhận sự thay đổi và tìm phương án thay thế', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Đổ lỗi ngay cho người khác', score: 0.75, tag: 'stressed' },
-    { key: 'D', text: 'Cố giữ nguyên kế hoạch dù không còn phù hợp', score: 0.5, tag: 'confused' }
+  { code: 'Câu 5', text: 'Khi gặp một trở ngại nhỏ ngoài dự kiến, suy nghĩ đầu tiên của bạn là gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Bực bội vì mọi thứ không theo ý mình', score: 0.75, tag: 'stressed' },
+    { key: 'B', text: 'Xem đây là bài học nhỏ và nhanh chóng tìm cách sửa', score: 0.25, tag: 'positive' },
+    { key: 'C', text: 'Chững lại một chút rồi tiếp tục một cách dè dặt', score: 0.5, tag: 'neutral' },
+    { key: 'D', text: 'Nghĩ rằng cả kế hoạch coi như hỏng hết rồi', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 6', text: 'Bạn nhận được một tin nhắn khiến mình tức giận. Cách xử lý nào thường tốt hơn?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Trả lời ngay khi đang tức', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Dành thời gian bình tĩnh rồi mới phản hồi', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Đăng nội dung tin nhắn lên mạng xã hội', score: 1, tag: 'stressed' },
-    { key: 'D', text: 'Gửi nhiều tin nhắn gay gắt liên tục', score: 0.5, tag: 'stressed' }
+  { code: 'Câu 6', text: 'Bạn cảm thấy thế nào về khả năng hoàn thành mục tiêu quan trọng sắp tới?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Chưa rõ mình sẽ làm kịp hay không', score: 0.75, tag: 'confused' },
+    { key: 'B', text: 'Rất lạc quan và tin vào kế hoạch đã chuẩn bị', score: 0.25, tag: 'positive' },
+    { key: 'C', text: 'Tương đối ổn nếu không có phát sinh lớn', score: 0.5, tag: 'neutral' },
+    { key: 'D', text: 'Hoàn toàn mất niềm tin và muốn bỏ giữa chừng', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 7', text: 'Khi công việc dồn dập khiến bạn cảm thấy quá tải, điều nào hữu ích nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Cố làm tất cả cùng lúc', score: 0.5, tag: 'stressed' },
-    { key: 'B', text: 'Xác định việc ưu tiên và xử lý từng phần', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Bỏ hết công việc', score: 1, tag: 'tired' },
-    { key: 'D', text: 'Than phiền liên tục nhưng không thay đổi cách làm', score: 0.75, tag: 'tired' }
+  { code: 'Câu 7', text: 'Cảm xúc của bạn trong suốt 3 ngày gần đây có xu hướng như thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Khá đều đặn, ít khi vui quá hay buồn quá', score: 0.5, tag: 'neutral' },
+    { key: 'B', text: 'Tích cực, thoải mái và ổn định', score: 0.25, tag: 'positive' },
+    { key: 'C', text: 'Thay đổi thất thường, dễ tụt hứng bất chợt', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Liên tục rơi vào trạng thái nặng nề, bi quan', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 8', text: 'Khi ai đó nói điều khiến bạn khó chịu nhưng có thể họ không cố ý, bạn nên làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Phản ứng gay gắt ngay', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Kiểm tra lại ý của họ trước khi kết luận', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Giữ giận trong lòng thật lâu', score: 0.5, tag: 'tired' },
-    { key: 'D', text: 'Nói xấu họ với người khác', score: 1, tag: 'confused' }
+  { code: 'Câu 8', text: 'Khi kế hoạch hẹn hò hoặc làm việc nhóm bị dời lịch vào phút cuối, bạn phản ứng ra sao?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Linh hoạt sắp xếp việc khác để tận dụng thời gian trống', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Khá hụt hẫng nhưng vẫn chấp nhận', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Cáu kỉnh và khó chịu suốt cả buổi sau đó', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Bực bội đến mức hủy luôn không tham gia lần sau', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 9', text: 'Bạn vừa mắc một lỗi lớn và cảm thấy hoảng. Phản ứng nào phù hợp nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Che giấu lỗi bằng mọi cách', score: 0.75, tag: 'confused' },
-    { key: 'B', text: 'Bình tĩnh đánh giá hậu quả và tìm cách khắc phục', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Tự trách mình liên tục', score: 0.5, tag: 'tired' },
-    { key: 'D', text: 'Đổ lỗi ngay cho người khác', score: 1, tag: 'stressed' }
+  { code: 'Câu 9', text: 'Khi nghe một ý kiến trái chiều với quan điểm của mình, bạn thường làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Phản đối ngay vì tin mình đúng', score: 0.75, tag: 'stressed' },
+    { key: 'B', text: 'Lắng nghe, cân nhắc điểm hợp lý rồi mới phản hồi', score: 0.25, tag: 'positive' },
+    { key: 'C', text: 'Im lặng gật đầu cho qua dù chưa đồng tình', score: 0.5, tag: 'neutral' },
+    { key: 'D', text: 'Gay gắt tranh cãi đến cùng', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 10', text: 'Khi cảm thấy lo lắng trước một sự kiện quan trọng, điều nào hữu ích nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tưởng tượng tất cả tình huống xấu nhất', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Chuẩn bị những gì có thể kiểm soát và chấp nhận phần không thể kiểm soát', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Hủy sự kiện chỉ vì đang lo', score: 1, tag: 'tired' },
-    { key: 'D', text: 'Giả vờ rằng mình không hề lo lắng', score: 0.5, tag: 'neutral' }
+  { code: 'Câu 10', text: 'Khi có ai đó lỡ lời khiến bạn hơi chạnh lòng, cách bạn chọn để xử lý là gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Cho qua nếu thấy họ không cố ý, hoặc hỏi lại nhẹ nhàng', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Hơi buồn một chút rồi tự quên đi', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Để bụng và tỏ thái độ lạnh nhạt lại', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Nói lại những câu nặng nề hơn để trả đũa', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 11', text: 'Khi ai đó từ chối đề nghị của bạn, phản ứng nào thể hiện khả năng kiểm soát cảm xúc tốt nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tức giận vì cảm thấy bị coi thường', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Chấp nhận câu trả lời và xem xét lý do nếu cần', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Ép họ phải đồng ý', score: 1, tag: 'stressed' },
-    { key: 'D', text: 'Không nói chuyện với họ nữa', score: 0.5, tag: 'tired' }
+  { code: 'Câu 11', text: 'Khi rảnh rỗi không có lịch trình bắt buộc, bạn thường cảm thấy thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Thư giãn, biết rõ cách tận hưởng thời gian cho bản thân', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Bình thường, lướt mạng hoặc nghỉ ngơi nhẹ nhàng', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Thấy bồn chồn, tội lỗi như thể mình đang lãng phí thời gian', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Trống rỗng, chán chường và không muốn làm bất cứ gì', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 12', text: 'Bạn đang rất mệt và nhận thấy mình dễ cáu hơn bình thường. Bạn nên làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tiếp tục làm mọi việc như bình thường và mặc kệ', score: 0.5, tag: 'tired' },
-    { key: 'B', text: 'Nhận ra trạng thái của mình và hạn chế phản ứng vội vàng', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Cho rằng mọi người hôm nay đều khó chịu', score: 0.75, tag: 'confused' },
-    { key: 'D', text: 'Tranh luận để giải tỏa cảm xúc', score: 1, tag: 'stressed' }
+  { code: 'Câu 12', text: 'Bạn có dễ dàng nhận ra mình đang vui, buồn hay bực bội ngay tại thời điểm đó không?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Rất rõ ràng và gọi tên được nguyên nhân', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Nhận ra được cảm xúc nhưng đôi lúc chưa rõ nguyên nhân', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Thường chỉ nhận ra sau khi đã phản ứng xong', score: 0.75, tag: 'confused' },
+    { key: 'D', text: 'Rất mơ hồ, gần như không kiểm soát được cảm xúc', score: 1, tag: 'confused' }
   ]},
-  { code: 'Câu 13', text: 'Khi một việc nhỏ liên tục không thuận lợi, bạn bắt đầu bực bội. Cách nào phù hợp nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Đập hoặc ném đồ để giải tỏa', score: 1, tag: 'stressed' },
-    { key: 'B', text: 'Tạm dừng vài phút rồi quay lại xử lý', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Bỏ cuộc ngay', score: 0.5, tag: 'tired' },
-    { key: 'D', text: 'Trút giận lên người bên cạnh', score: 0.75, tag: 'stressed' }
+  { code: 'Câu 13', text: 'Khi deadline đang đến rất gần mà việc vẫn còn nhiều, bạn thường xử lý thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Chia nhỏ việc quan trọng nhất ra làm trước từng phần', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Cố gắng tăng tốc liên tục nhưng vẫn giữ được trật tự', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Rối bời, làm việc này nhưng đầu óc lo việc kia', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Hoảng loạn đến mức tê liệt, không làm nổi việc nào', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 14', text: "Trong lúc bị áp lực, bạn nhận thấy mình suy nghĩ theo kiểu 'mọi thứ đều sẽ thất bại'. Bạn nên làm gì?", hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tin ngay suy nghĩ đó', score: 0.75, tag: 'tired' },
-    { key: 'B', text: 'Nhận ra đây có thể là phản ứng do căng thẳng và xem lại dữ kiện thực tế', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Bỏ hết kế hoạch', score: 1, tag: 'tired' },
-    { key: 'D', text: 'Tìm người để trách', score: 0.5, tag: 'stressed' }
+  { code: 'Câu 14', text: 'Khi nhận được một tin nhắn hoặc bình luận khiến bạn tức giận, bạn làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Đọc xong để đó, đợi bình tĩnh lại rồi mới trả lời', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Nhắn trả lời ngắn gọn để khép lại câu chuyện', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Phản hồi ngay lập tức khi vẫn còn đang bực', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Gửi liên tiếp nhiều tin nhắn gay gắt hoặc đăng lên mạng xã hội', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 15', text: 'Khi người khác đang tức giận với bạn, điều nào thường giúp tình huống không căng thẳng thêm?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tức giận lại để họ biết cảm giác của mình', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Giữ giọng bình tĩnh và tập trung vào điều họ đang muốn truyền đạt', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Cắt ngang liên tục', score: 0.5, tag: 'stressed' },
-    { key: 'D', text: 'Chế giễu phản ứng của họ', score: 1, tag: 'stressed' }
+  { code: 'Câu 15', text: 'Dạo gần đây bạn có hay bị căng cơ vai gáy, đau đầu hoặc tim đập nhanh khi nghĩ đến công việc không?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Gần như không, cơ thể khá thoải mái', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Thỉnh thoảng mới bị sau những ngày bận rộn', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Xuất hiện khá thường xuyên trong tuần', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Bị liên tục hằng ngày kèm cảm giác khó thở, ngột ngạt', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 16', text: 'Khi nhận được một lời góp ý khiến bạn cảm thấy tự ái, điều nào nên làm?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Bác bỏ ngay mọi điều họ nói', score: 0.5, tag: 'neutral' },
-    { key: 'B', text: 'Tách cảm giác tự ái khỏi nội dung góp ý và xem phần nào hữu ích', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Tìm lỗi của người góp ý để phản công', score: 1, tag: 'stressed' },
-    { key: 'D', text: 'Không bao giờ nghe góp ý nữa', score: 0.75, tag: 'confused' }
+  { code: 'Câu 16', text: 'Nếu bạn lỡ làm sai một phần quan trọng trong bài nhóm hoặc công việc, phản ứng của bạn là?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Tự trách bản thân quá mức và lo lắng suốt cả ngày', score: 0.75, tag: 'stressed' },
+    { key: 'B', text: 'Nhanh chóng báo lại và tập trung tìm cách khắc phục', score: 0.25, tag: 'positive' },
+    { key: 'C', text: 'Loay hoay tự sửa một mình mà chưa dám nói với ai', score: 0.5, tag: 'confused' },
+    { key: 'D', text: 'Hoảng sợ, tìm cách che giấu hoặc đổ lỗi cho hoàn cảnh', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 17', text: 'Bạn bị trễ vì một sự cố ngoài ý muốn và đang rất sốt ruột. Cách xử lý nào phù hợp nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Cáu gắt với tất cả mọi người', score: 1, tag: 'stressed' },
-    { key: 'B', text: 'Thông báo cho người liên quan và tập trung vào những gì mình còn có thể xử lý', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Liên tục tự trách bản thân', score: 0.5, tag: 'tired' },
-    { key: 'D', text: 'Bỏ luôn kế hoạch trong ngày', score: 0.75, tag: 'tired' }
+  { code: 'Câu 17', text: 'Khi đang rất bực mình mà lại có người vô tình hỏi chuyện bạn, bạn sẽ phản ứng sao?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Nói nhẹ rằng mình đang cần yên tĩnh vài phút', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Trả lời qua loa cho xong chuyện', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Lỡ gắt gỏng hoặc tỏ thái độ khó chịu với họ', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Bùng nổ, trút hết cơn tức sang người đó', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 18', text: 'Khi bạn cảm thấy thất vọng vì kết quả không như mong đợi, điều nào tích cực nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Cho phép mình thất vọng nhưng không để cảm xúc quyết định mọi hành động tiếp theo', score: 0.25, tag: 'positive' },
-    { key: 'B', text: 'Giả vờ rằng mình hoàn toàn không quan tâm', score: 0.5, tag: 'neutral' },
-    { key: 'C', text: 'Từ bỏ ngay mục tiêu', score: 0.75, tag: 'tired' },
-    { key: 'D', text: 'Đổ lỗi cho tất cả mọi người', score: 1, tag: 'stressed' }
+  { code: 'Câu 18', text: 'Khi bị góp ý thẳng thắn trước mặt người khác, bạn thấy thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Bình tĩnh lắng nghe để lọc ra phần hữu ích', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Hơi ngại nhưng vẫn ghi nhận để sửa', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Rất tự ái và muốn phản bác ngay lập tức', score: 0.75, tag: 'stressed' },
+    { key: 'D', text: 'Cảm thấy bị xúc phạm nặng nề và ghét người góp ý', score: 1, tag: 'stressed' }
   ]},
-  { code: 'Câu 19', text: 'Khi bạn cảm thấy mình sắp nói điều có thể khiến người khác tổn thương, cách nào phù hợp nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Nói ngay vì đó là cảm xúc thật', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Dừng lại và cân nhắc cách diễn đạt trước khi nói', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Nói nặng hơn để họ nhớ', score: 1, tag: 'stressed' },
-    { key: 'D', text: 'Không bao giờ nói về vấn đề đó nữa', score: 0.5, tag: 'neutral' }
+  { code: 'Câu 19', text: 'Chất lượng giấc ngủ của bạn trong những đêm gần đây như thế nào?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Ngủ sâu, sáng dậy thấy tỉnh táo và khỏe khoắn', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Ngủ đủ giờ nhưng sáng hơi lười dậy một chút', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Khó vào giấc, trằn trọc hoặc ngủ dậy vẫn thấy mệt', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Mất ngủ kéo dài, ban ngày thường xuyên lờ đờ', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 20', text: 'Khi có quá nhiều việc không thể hoàn thành cùng lúc, bạn nên làm gì?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Cố làm tất cả cùng một lúc', score: 0.5, tag: 'stressed' },
-    { key: 'B', text: 'Sắp xếp ưu tiên, điều chỉnh kỳ vọng và xử lý từng việc', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Không làm gì vì quá áp lực', score: 1, tag: 'tired' },
-    { key: 'D', text: 'Tức giận vì mọi người giao quá nhiều việc', score: 0.75, tag: 'stressed' }
+  { code: 'Câu 20', text: 'Hiện tại bạn có thể ngồi tập trung liên tục vào một việc trong bao lâu?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Hơn 45 phút liên tục mà không bị xao nhãng', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Khoảng 20–30 phút rồi cần nghỉ mắt ngắn', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Dưới 15 phút là đã thấy mỏi và muốn cầm điện thoại', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Gần như không tập trung nổi dù chỉ vài phút', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 21', text: 'Bạn nhận được tin xấu ngay trước khi phải tham gia một cuộc họp quan trọng. Điều nào phù hợp nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Giả vờ như không có cảm xúc gì', score: 0.5, tag: 'neutral' },
-    { key: 'B', text: 'Nhận diện cảm xúc, dành vài phút ổn định và quyết định cách xử lý phù hợp', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Trút cảm xúc lên những người trong cuộc họp', score: 1, tag: 'stressed' },
-    { key: 'D', text: 'Bỏ cuộc họp mà không thông báo', score: 0.75, tag: 'confused' }
+  { code: 'Câu 21', text: 'Đến cuối ngày học tập hoặc làm việc, mức năng lượng của bạn thường còn lại ra sao?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Vẫn còn thoải mái để tập thể dục hoặc trò chuyện', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Hơi thấm mệt, chỉ muốn thư giãn nhẹ', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Mệt rã rời, không muốn nói chuyện với ai', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Kiệt sức hoàn toàn, đầu óc trống rỗng', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 22', text: 'Khi một người liên tục làm bạn khó chịu, điều nào hiệu quả hơn việc giữ tức giận trong lòng?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Nói chuyện rõ ràng về hành vi khiến bạn khó chịu', score: 0.25, tag: 'positive' },
-    { key: 'B', text: 'Chờ đến khi quá tức rồi bùng nổ', score: 0.75, tag: 'stressed' },
-    { key: 'C', text: 'Nói xấu họ với nhiều người', score: 0.5, tag: 'confused' },
-    { key: 'D', text: 'Cố tình làm họ khó chịu lại', score: 1, tag: 'stressed' }
+  { code: 'Câu 22', text: 'Bạn có thường xuyên phải ép bản thân rất khó khăn mới bắt đầu làm những việc đơn giản không?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Không, tôi bắt đầu khá tự nhiên', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Thỉnh thoảng mới bị với những việc nhàm chán', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Xảy ra khá nhiều, hay trì hoãn sang hôm sau', score: 0.75, tag: 'tired' },
+    { key: 'D', text: 'Hầu như mọi việc đều thấy quá sức và muốn bỏ mặc', score: 1, tag: 'tired' }
   ]},
-  { code: 'Câu 23', text: 'Khi cảm xúc tiêu cực kéo dài và bạn khó tập trung, điều nào nên làm?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Ép bản thân không được cảm thấy như vậy', score: 0.5, tag: 'neutral' },
-    { key: 'B', text: 'Nhận diện cảm xúc, tìm nguyên nhân và lựa chọn cách hỗ trợ bản thân phù hợp', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Trút cảm xúc lên người khác', score: 1, tag: 'stressed' },
-    { key: 'D', text: 'Cố gắng không nghĩ đến bất cứ điều gì', score: 0.75, tag: 'tired' }
-  ]},
-  { code: 'Câu 24', text: 'Bạn đang làm việc dưới áp lực thời gian và mắc một lỗi nhỏ. Phản ứng nào hiệu quả nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Hoảng lên và nghĩ rằng mọi thứ đã hỏng', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Xác định mức độ ảnh hưởng, sửa lỗi rồi tiếp tục', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Tự trách mình đến mức không thể làm tiếp', score: 0.5, tag: 'tired' },
-    { key: 'D', text: 'Che giấu lỗi dù có thể gây hậu quả', score: 1, tag: 'confused' }
-  ]},
-  { code: 'Câu 25', text: 'Khi một người khiến bạn thất vọng nhiều lần, cách phản ứng nào cân bằng nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Bùng nổ và nói tất cả những điều khó nghe', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Bình tĩnh trao đổi, đặt giới hạn và điều chỉnh kỳ vọng nếu cần', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Giả vờ rằng mọi chuyện đều ổn', score: 0.5, tag: 'neutral' },
-    { key: 'D', text: 'Cố trả đũa họ', score: 1, tag: 'stressed' }
-  ]},
-  { code: 'Câu 26', text: 'Khi bạn nhận thấy mình đang suy nghĩ quá nhiều về một chuyện đã xảy ra, điều nào hữu ích nhất?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tiếp tục nghĩ cho đến khi tìm được mọi khả năng có thể xảy ra', score: 0.5, tag: 'confused' },
-    { key: 'B', text: 'Xác định điều có thể học được rồi chuyển sự chú ý sang việc mình có thể làm hiện tại', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Tự trách mình liên tục', score: 0.75, tag: 'tired' },
-    { key: 'D', text: 'Tránh mọi tình huống tương tự trong tương lai', score: 1, tag: 'confused' }
-  ]},
-  { code: 'Câu 27',text: 'Khi bạn rất phấn khích về một cơ hội mới, điều nào vẫn quan trọng?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Quyết định càng nhanh càng tốt', score: 0.5, tag: 'neutral' },
-    { key: 'B', text: 'Vẫn xem xét rủi ro và thông tin thực tế trước khi quyết định', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Cho rằng cảm giác tích cực luôn chứng minh quyết định đúng', score: 0.75, tag: 'confused' },
-    { key: 'D', text: 'Bỏ qua mọi lời khuyên trái chiều', score: 1, tag: 'stressed' }
-  ]},
-  { code: 'Câu 28', text: 'Khi xảy ra mâu thuẫn, bạn thấy mình muốn nhắc lại những lỗi từ rất lâu của đối phương. Điều nào tốt hơn?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Nhắc tất cả để giành lợi thế', score: 0.75, tag: 'stressed' },
-    { key: 'B', text: 'Tập trung vào vấn đề hiện tại và điều cần giải quyết', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Không nói gì và giữ sự tức giận', score: 0.5, tag: 'tired' },
-    { key: 'D', text: 'Kết thúc mối quan hệ ngay', score: 1, tag: 'stressed' }
-  ]},
-  { code: 'Câu 29', text: 'Khi cảm thấy áp lực kéo dài, cách nào thể hiện khả năng quản lý cảm xúc tốt hơn?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Tiếp tục chịu đựng cho đến khi không thể nữa', score: 0.75, tag: 'tired' },
-    { key: 'B', text: 'Nhận biết giới hạn, điều chỉnh khối lượng công việc và tìm sự hỗ trợ khi cần', score: 0.25, tag: 'positive' },
-    { key: 'C', text: 'Giả vờ rằng mình hoàn toàn ổn', score: 0.5, tag: 'neutral' },
-    { key: 'D', text: 'Ngừng mọi trách nhiệm ngay lập tức', score: 1, tag: 'tired' }
-  ]},
-  { code: 'Câu 30', text: 'Điều nào mô tả chính xác nhất một người có khả năng kiểm soát cảm xúc tốt?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
-    { key: 'A', text: 'Không bao giờ tức giận, buồn hay lo lắng', score: 0.75, tag: 'confused' },
-    { key: 'B', text: 'Luôn giấu cảm xúc để người khác không biết', score: 0.5, tag: 'neutral' },
-    { key: 'C', text: 'Nhận biết cảm xúc nhưng vẫn lựa chọn cách phản ứng phù hợp với tình huống', score: 0.25, tag: 'positive' },
-    { key: 'D', text: 'Luôn nhường nhịn người khác để tránh xung đột', score: 1, tag: 'tired' }
-  ]}
-];
-
+  { code: 'Câu 23', text: 'Hiện tại bạn có muốn gặp gỡ hoặc trò chuyện với bạn bè, người thân không?', hint: 'Chọn phương án phù hợp nhất với bạn', options: [
+    { key: 'A', text: 'Rất sẵn lòng, cảm thấy vui khi được kết nối', score: 0.25, tag: 'positive' },
+    { key: 'B', text: 'Bình thường, ai rủ thì đi không thì ở nhà', score: 0.5, tag: 'neutral' },
+    { key: 'C', text: 'Hơi ngại giao tiếp,
     // 5 sample presets mirroring Table 3.5 (M1 - M5)
     const SAMPLES = [
   { id: 'M1', label: 'Mẫu M1 (Tích cực)', expected: 'positive', answers: Array(30).fill(0.25) },
