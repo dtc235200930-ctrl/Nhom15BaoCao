@@ -519,7 +519,8 @@ function shuffleQuestions() {
       }).join('');
 
       switchView('results');
-
+          initAIChat(res);
+          
       // Charts
       setTimeout(() => renderCharts(res), 60);
     }
