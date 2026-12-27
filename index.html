@@ -207,7 +207,34 @@
           </div>
         </div>
       </div>
+      <!-- AI Support Chat -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">AI</div>
+            <div>
+              <div class="font-bold text-sm">Trợ lý AI Hỗ Trợ Cảm Xúc</div>
+              <div class="text-[11px] text-blue-100">Tư vấn cá nhân hóa theo kết quả của bạn</div>
+            </div>
+          </div>
+          <span class="text-[11px] bg-emerald-400/20 border border-emerald-300/40 px-2 py-0.5 rounded-full">Đang hoạt động</span>
+        </div>
 
+        <div id="aiChatMessages" class="p-4 sm:p-5 space-y-3 max-h-72 overflow-y-auto bg-slate-50"></div>
+
+        <!-- Nút gợi ý hỏi nhanh -->
+        <div class="px-4 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+          <button type="button" class="ai-quick-btn text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition">Tôi nên làm gì lúc này?</button>
+          <button type="button" class="ai-quick-btn text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition">Cách giảm căng thẳng nhanh</button>
+          <button type="button" class="ai-quick-btn text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition">Giải thích kết quả của tôi</button>
+        </div>
+
+        <form id="aiChatForm" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+          <input id="aiChatInput" type="text" placeholder="Nhắn chia sẻ cảm xúc hoặc câu hỏi của bạn..." class="flex-1 text-sm px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">Gửi</button>
+        </form>
+      </div>
+      
       <!-- Answer Summary Table -->
       <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
