@@ -658,10 +658,6 @@ function shuffleQuestions() {
       });
       $('btnStartQuiz').addEventListener('click', () => switchView('quiz'));
       $('btnGoModel').addEventListener('click', () => switchView('model'));
-      $('toggleWeights').addEventListener('change', (e) => {
-        state.showWeights = e.target.checked;
-        renderQuestion();
-      });
       $('expectedLabelSelect').addEventListener('change', (e) => {
         state.expectedLabel = e.target.value;
       });
