@@ -206,10 +206,10 @@ function shuffleQuestions() {
 }
     // 5 sample presets mirroring Table 3.5 (M1 - M5)
     const SAMPLES = [
-  { id: 'M1', label: 'Mẫu M1 (Tích cực)', expected: 'positive', answers: Array(30).fill(0.25) },
-  { id: 'M2', label: 'Mẫu M2 (Bình ổn)',  expected: 'neutral',  answers: Array(30).fill(0.5) },
-  { id: 'M3', label: 'Mẫu M3 (Căng thẳng)', expected: 'stressed', answers: Array(30).fill(0.75) },
-  { id: 'M4', label: 'Mẫu M4 (Mệt mỏi)',  expected: 'tired',    answers: Array(30).fill(1) },
+  { id: 'M1', label: 'Mẫu M1 (Tích cực)', expected: 'positive', answers: Array(20).fill(0.25) },
+  { id: 'M2', label: 'Mẫu M2 (Bình ổn)',  expected: 'neutral',  answers: Array(20).fill(0.5) },
+  { id: 'M3', label: 'Mẫu M3 (Căng thẳng)', expected: 'stressed', answers: Array(20).fill(0.75) },
+  { id: 'M4', label: 'Mẫu M4 (Mệt mỏi)',  expected: 'tired',    answers: Array(20).fill(1) },
   { id: 'M5', label: 'Mẫu M5 (Băn khoăn)', expected: 'confused', answers: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 0.75, 0.5, 0.5, 0.75, 0.5, 0.5, 0.5, 0.75, 0.5, 0.5, 0.5, 0.5, 0.75, 0.5, 0.5, 1, 0.5, 1, 0.75, 0.5, 0.5, 0.75] }
 ];
 
