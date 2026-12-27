@@ -644,8 +644,79 @@ function shuffleQuestions() {
       btn.textContent = 'Đã sao chép ✓';
       setTimeout(() => btn.textContent = 'Sao chép tóm tắt kết quả', 1800);
     }
+let latestResult = null;
 
-          shuffleQuestions();
+function appendChatMessage(sender, text) {
+  const box = $('aiChatMessages');
+  if (!box) return;
+  const isAI = sender === 'ai';
+  const wrap = document.createElement('div');
+  wrap.className = `flex ${isAI ? 'justify-start' : 'justify-end'}`;
+  wrap.innerHTML = `
+    <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+      isAI
+        ? 'bg-white border border-slate-200 text-slate-800 shadow-sm'
+        : 'bg-blue-600 text-white'
+    }">${text}</div>
+  `;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+}
+
+function generateAIReply(userText) {
+  const msg = userText.toLowerCase();
+  const res = latestResult || computePrediction();
+  const cls = res.bestClass;
+
+  if (msg.includes('giải thích') || msg.includes('kết quả') || msg.includes('điểm')) {
+    return `Điểm tổng của bạn là <strong>${res.totalScore.toFixed(2).replace('.', ',')}</strong> (trung bình <strong>${res.avgScore.toFixed(2).replace('.', ',')}/câu</strong>), hệ thống dự đoán bạn thuộc nhóm <strong>${cls.name}</strong> với độ tin cậy <strong>${res.bestProb.toFixed(1)}%</strong>. ${cls.desc}`;
+  }
+  if (msg.includes('căng thẳng') || msg.includes('áp lực') || msg.includes('stress')) {
+    return `Khi bị áp lực, bạn thử quy tắc <strong>4-4-4</strong>: hít vào 4 giây, giữ 4 giây, thở ra 4 giây trong 3 lượt. Sau đó chọn đúng <strong>1 việc nhỏ nhất</strong> làm trong 15 phút để lấy lại đà nhé!`;
+  }
+  if (msg.includes('mệt') || msg.includes('buồn ngủ') || msg.includes('ngủ')) {
+    return `Nếu đang mệt, bạn nên đứng dậy uống 1 cốc nước, rời màn hình 10–15 phút hoặc chợp mắt ngắn 20 phút. Đừng ép bản thân xử lý việc khó khi năng lượng đang thấp.`;
+  }
+  if (msg.includes('nên làm gì') || msg.includes('gợi ý') || msg.includes('lời khuyên')) {
+    return `Với trạng thái <strong>${cls.name}</strong>: ${cls.message} <br/><em>Mẹo nhỏ:</em> ${cls.tip}`;
+  }
+  return `Mình đã ghi nhận chia sẻ của bạn! Với trạng thái <strong>${cls.name}</strong>, bạn có thể bắt đầu bằng việc: ${cls.tip} Bạn có muốn mình gợi ý cách cân bằng cảm xúc cụ thể hơn không?`;
+}
+
+function initAIChat(res) {
+  latestResult = res;
+  const box = $('aiChatMessages');
+  if (!box) return;
+  box.innerHTML = '';
+  appendChatMessage(
+    'ai',
+    `Chào bạn! Dựa trên bài test, trạng thái của bạn hiện là <strong>${res.bestClass.name}</strong> (${res.bestProb.toFixed(1)}%). ${res.bestClass.message} Bạn muốn chia sẻ thêm điều gì không?`
+  );
+}
+
+// Gắn sự kiện cho khung chat
+const chatForm = $('aiChatForm');
+if (chatForm) {
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('aiChatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    appendChatMessage('user', text);
+    input.value = '';
+    setTimeout(() => appendChatMessage('ai', generateAIReply(text)), 350);
+  });
+}
+
+document.querySelectorAll('.ai-quick-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const text = btn.textContent.trim();
+    appendChatMessage('user', text);
+    setTimeout(() => appendChatMessage('ai', generateAIReply(text)), 350);
+  });
+});
+
+shuffleQuestions();
 initStaticContent();
 bindEvents();
     // Boot
