@@ -511,7 +511,7 @@ perQuestion.push({ code: q.code, text: q.text, key: opt.key, answerText: opt.tex
 
       // Summary table
       $('summaryTableBody').innerHTML = res.perQuestion.map(row => {
-        const meta = LEVEL_META[row.score];
+            const meta = LEVEL_META[row.score] || { label: 'Khác', cls: 'bg-slate-50 text-slate-700 border-slate-200' };
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-3 font-bold text-slate-700">${row.code}</td>
