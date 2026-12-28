@@ -63,10 +63,10 @@ const EMOTION_CLASSES = [
 
     // Weight legend matching user prompt: bình thường 0.25, nhẹ 0.5, cao 0.75, tệ 1
     const LEVEL_META = {
-      0.25: { label: 'Bình thường', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-      0.5:  { label: 'Nhẹ',         cls: 'bg-sky-50 text-sky-700 border-sky-200' },
-      0.75: { label: 'Cao',         cls: 'bg-amber-50 text-amber-700 border-amber-200' },
-      1:    { label: 'Tệ',          cls: 'bg-rose-50 text-rose-700 border-rose-200' }
+      1: { label: 'Bình thường', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      2:  { label: 'Nhẹ',         cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+      4: { label: 'Cao',         cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+      5:    { label: 'Tệ',          cls: 'bg-rose-50 text-rose-700 border-rose-200' }
     };
 const toScale5 = (s) => (s === 0.25 ? 1 : s === 0.5 ? 2 : s === 0.75 ? 4 : 5);
 
