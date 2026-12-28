@@ -259,13 +259,43 @@
     </section>
 
     <!-- VIEW: MODEL REPORT -->
-    <section id="view-model" class="hidden fade-in space-y-6">
+    
+    < section id="view-model" class="hidden fade-in space-y-6">
       <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Chương 3 </span>
         <h2 class="text-2xl font-extrabold text-slate-900">Kết quả thực nghiệm mô hình Học Máy</h2>
         <p class="text-sm text-slate-600">
           Dữ liệu gồm <strong>1.000 mẫu mô phỏng</strong> chia phân tầng: Train <strong>700 mẫu (70%)</strong>, Validation <strong>160 mẫu (16%)</strong>, Test <strong>140 mẫu (14%)</strong>. Huấn luyện 60 epoch, chọn mô hình tốt nhất tại <strong>epoch 39</strong> (Validation Loss thấp nhất: 0,5704).
         </p>
+      </div>
+
+      <!-- Training Curves (Accuracy & Loss) -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Kết quả Accuracy qua 60 epoch</h3>
+            <div class="flex items-center gap-3 text-xs font-medium">
+              <span class="flex items-center gap-1 text-blue-600"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>Train</span>
+              <span class="flex items-center gap-1 text-orange-500"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Validation</span>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="trainAccChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Kết quả Loss qua 60 epoch</h3>
+            <div class="flex items-center gap-3 text-xs font-medium">
+              <span class="flex items-center gap-1 text-blue-600"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>Train</span>
+              <span class="flex items-center gap-1 text-orange-500"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Validation</span>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="trainLossChart"></canvas>
+          </div>
+        </div>
       </div>
 
       <!-- KPI Cards -->
