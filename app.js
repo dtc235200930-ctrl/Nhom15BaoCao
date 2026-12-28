@@ -258,7 +258,7 @@ function shuffleQuestions() {
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (viewName === 'quiz') renderQuestion();
-          if (view === 'model') {
+          if (viewName === 'model') {
   setTimeout(() => renderTrainingCharts(), 50);
 }
     }
