@@ -428,8 +428,9 @@ function shuffleQuestions() {
         const chosenKey = state.answers[idx];
         const opt = q.options.find(o => o.key === chosenKey);
         if (!opt) return;
-        totalScore += opt.score;
-        perQuestion.push({ code: q.code, text: q.text, key: opt.key, answerText: opt.text, score: opt.score });
+        const s5 = toScale5(opt.score);
+totalScore += s5;
+perQuestion.push({ code: q.code, text: q.text, key: opt.key, answerText: opt.text, score: s5 });
 
         // Combine tag affinity + score bucket weighting (mimics ML feature contribution)
         if (opt.tag) logits[opt.tag] += (opt.score >= 0.75 ? 1.35 : 1.0);
