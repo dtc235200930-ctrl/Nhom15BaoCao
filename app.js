@@ -571,7 +571,7 @@ perQuestion.push({ code: q.code, text: q.text, key: opt.key, answerText: opt.tex
             label: 'Điểm câu hỏi',
             data: res.perQuestion.map(q => q.score),
             backgroundColor: res.perQuestion.map(q =>
-              q.score === 0.25 ? '#10b981' : q.score === 0.5 ? '#0ea5e9' : q.score === 0.75 ? '#f59e0b' : '#ef4444'
+                  q.score === 1 ? '#10b981' : q.score === 2 ? '#0ea5e9' : q.score === 4 ? '#f59e0b' : '#ef4444'
             ),
             borderRadius: 6
           }]
@@ -581,8 +581,8 @@ perQuestion.push({ code: q.code, text: q.text, key: opt.key, answerText: opt.tex
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            y: { beginAtZero: true, max: 1.0, ticks: { stepSize: 0.25 }, grid: { color: '#f1f5f9' } },
-            x: { grid: { display: false } }
+y: { beginAtZero: true, max: 5, ticks: { stepSize: 1 }, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
           }
         }
       });
