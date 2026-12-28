@@ -68,6 +68,7 @@ const EMOTION_CLASSES = [
       0.75: { label: 'Cao',         cls: 'bg-amber-50 text-amber-700 border-amber-200' },
       1:    { label: 'Tệ',          cls: 'bg-rose-50 text-rose-700 border-rose-200' }
     };
+const toScale5 = (s) => (s === 0.25 ? 1 : s === 0.5 ? 2 : s === 0.75 ? 4 : 5);
 
     // 10 Questions grounded in Table 2.2 (Q1-Q7) + Figure 2.8 (C6, C7) + 1 wrap-up question
     // Each option has score in {0.25, 0.5, 0.75, 1} arranged in varied A/B/C/D order like user example
